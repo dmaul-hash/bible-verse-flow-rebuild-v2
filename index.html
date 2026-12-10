@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Growth Audit — #Bible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: only light;
+  /* ---- #Bible, extracted from the December 2026 screen recording ---- */
+  --gw-cream:#FBF6E0; --gw-cream2:#F3EDD6; --gw-dusk:#241F1B; --gw-dark:#1B1917;
+  --gw-card:#FFFFFF; --gw-sheet:#E8E6E3; --gw-row:rgba(226,222,212,.92);
+  --gw-ink:#2E2A26; --gw-ink2:#5A554E; --gw-muted:#8E887E;
+  --gw-blue-a:#2063AC; --gw-blue-b:#164A80; --gw-gold:#C6A95F;
+  --gw-line:rgba(255,255,255,.38);
+  --r-ctl:22px; --r-media:28px;
+  /* ---- the report shell, in #Bible's own palette ---- */
+  --bg:#FBF7E7; --bg2:#FFFFFF; --surf:#FFFFFF;
+  --hair:rgba(46,42,38,.10); --hair2:rgba(46,42,38,.18);
+  --ink:#2E2A26; --ink2:#5A554E; --ink3:#918A7E;
+  --accent:#2063AC; --accent-lift:#8A6B2E;
+  --panel:#FFFFFF; --panel-ink:#231F1B; --panel-muted:#746A5C; --panel-line:#EDE7D6;
+  --accent-ink:#7A5D28;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:'Mulish',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit}
+h1,h2,h3{font-family:'Quicksand','Mulish',-apple-system,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+@media(max-width:700px){.wrap{padding:0 20px}}
+
+/* ============ top bar ============ */
+.nav{position:sticky;top:0;z-index:70;background:rgba(251,247,231,.86);backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--hair)}
+.nav-in{max-width:1080px;margin:0 auto;padding:0 32px;height:58px;display:flex;align-items:center;gap:18px}
+@media(max-width:700px){.nav-in{padding:0 20px;gap:12px}}
+.nav-brand{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.nav-brand .mk{width:26px;height:26px;flex:none;display:block;border-radius:8px;overflow:hidden}
+.nav-brand .mk img{width:26px;height:26px;display:block;object-fit:cover}
+.nav-brand span{color:var(--ink2);font-weight:500}
+.nav-brand b{color:var(--ink);font-weight:700;font-family:'Quicksand',sans-serif}
+.nav-links{margin-left:auto;display:flex;gap:2px;align-items:center}
+.nav-links button{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink3);transition:.16s}
+.nav-links button:hover{color:var(--ink)}
+.nav-links button.on{color:var(--ink);background:#fff;box-shadow:0 1px 4px rgba(46,42,38,.08)}
+@media(max-width:640px){.nav-brand span{display:none}}
+
+.view{display:none}
+.view.on{display:block}
+
+/* ============ hero ============ */
+.hero{padding:104px 0 0;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-340px;left:50%;transform:translateX(-50%);
+  width:1100px;height:640px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(32,99,172,.13),transparent 72%)}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(40% 50% at 8% 20%,rgba(198,169,95,.22),transparent 70%),
+   radial-gradient(38% 45% at 92% 18%,rgba(110,100,88,.16),transparent 70%)}
+.hero>*{position:relative;z-index:1}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-lift);margin-bottom:26px}
+.hero h1{font-size:76px;line-height:.98;font-weight:600;letter-spacing:-.02em;margin:0 0 24px}
+@media(max-width:820px){.hero h1{font-size:50px}.hero{padding-top:70px}}
+.hero .lede{font-size:20px;line-height:1.5;font-weight:400;color:var(--ink2);max-width:600px;margin:0 auto;letter-spacing:-.006em}
+@media(max-width:820px){.hero .lede{font-size:17px}}
+.hero .meta{margin-top:30px;font-size:12.5px;color:var(--ink3);letter-spacing:.02em}
+.hero .meta b{color:var(--ink2);font-weight:700}
+.herobtns{display:flex;justify-content:center;margin-top:30px}
+.ghostbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--hair2);color:var(--ink);font-size:14px;
+  font-weight:700;padding:9px 20px 9px 9px;border-radius:30px;box-shadow:0 2px 12px rgba(46,42,38,.06);transition:.16s}
+.ghostbtn:hover{box-shadow:0 4px 18px rgba(46,42,38,.1)}
+.ghostbtn .pl{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.ghostbtn .pl svg{width:12px;height:12px;fill:#fff;margin-left:2px}
+
+.stats{display:flex;justify-content:center;gap:0;margin:70px auto 0;max-width:760px;
+  border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.stat{flex:1;padding:26px 14px;text-align:center;border-left:1px solid var(--hair)}
+.stat:first-child{border-left:none}
+.stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-family:'Quicksand',sans-serif}
+.stat span{display:block;font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.35}
+@media(max-width:700px){.stat b{font-size:19px}.stat{padding:18px 8px}}
+
+.fb{max-width:760px;margin:0 auto;padding:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:26px;text-align:left}
+@media(max-width:700px){.fb{grid-template-columns:1fr;gap:20px;padding-top:24px}}
+.fb-k{grid-column:1/-1;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink3);text-align:center;margin-bottom:-6px}
+.fb-i{display:flex;gap:12px;align-items:flex-start}
+.fb-i .tick{width:18px;height:18px;flex:none;margin-top:3px;border-radius:50%;background:rgba(32,99,172,.14);
+  display:grid;place-items:center}
+.fb-i .tick svg{width:10px;height:10px;stroke:var(--accent);stroke-width:3;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.fb-i p{font-size:14px;line-height:1.55;color:var(--ink2);margin:0}
+.fb-i p b{color:var(--ink);font-weight:700}
+
+.sec{padding:96px 0}
+.sec-k{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px}
+.sec h2{font-size:36px;line-height:1.16;font-weight:600;letter-spacing:-.02em;margin:0 0 20px;max-width:680px}
+@media(max-width:820px){.sec h2{font-size:27px}.sec{padding:64px 0}}
+.sec p.body{font-size:17px;line-height:1.66;color:var(--ink2);max-width:640px;margin:0 0 18px;letter-spacing:-.006em}
+.sec p.body b{color:var(--ink);font-weight:700}
+.rule{height:1px;background:var(--hair);margin:0}
+
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;max-width:820px}
+@media(max-width:760px){.notes{grid-template-columns:1fr}}
+.note{background:var(--surf);border:1px solid var(--hair);box-shadow:0 2px 10px rgba(46,42,38,.04);border-radius:16px;padding:24px 26px}
+.note h4{font-size:15px;font-weight:700;letter-spacing:-.01em;margin:0 0 8px;font-family:'Quicksand',sans-serif}
+.note p{font-size:14px;line-height:1.6;color:var(--ink2);margin:0}
+
+.ideas{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid var(--hair)}
+.idea{display:grid;grid-template-columns:52px 1fr 180px;gap:26px;align-items:start;
+  padding:30px 4px;border-bottom:1px solid var(--hair);text-align:left;width:100%;transition:.18s}
+.idea:hover{background:rgba(255,255,255,.7)}
+@media(max-width:780px){.idea{grid-template-columns:38px 1fr;gap:16px}}
+.idea .no{font-size:13px;font-weight:700;color:var(--ink3);padding-top:4px;letter-spacing:.02em}
+.idea h3{font-size:20px;line-height:1.28;font-weight:700;letter-spacing:-.012em;margin:0 0 7px}
+@media(max-width:820px){.idea h3{font-size:17px}}
+.idea p{font-size:14.5px;line-height:1.6;color:var(--ink2);margin:0;max-width:540px}
+.idea .out{text-align:right;padding-top:3px}
+@media(max-width:780px){.idea .out{grid-column:2;text-align:left;padding-top:12px}}
+.idea .out b{display:block;font-size:19px;font-weight:700;letter-spacing:-.012em;color:var(--accent-lift);white-space:nowrap;font-family:'Quicksand',sans-serif}
+.idea .out span{display:block;font-size:10.5px;color:var(--ink3);margin-top:3px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.idea .seeit{display:inline-flex;align-items:center;gap:5px;margin-top:11px;font-size:12.5px;
+  font-weight:700;color:var(--accent-lift)}
+.idea .seeit svg{width:12px;height:12px}
+
+.band{background:var(--surf);border:1px solid var(--hair);border-radius:28px;box-shadow:0 2px 10px rgba(46,42,38,.04);padding:40px 44px;margin-top:44px;
+  display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+@media(max-width:700px){.band{padding:28px 24px;gap:22px}}
+.band .lab{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.band .txt{flex:1;min-width:240px}
+.band .txt p{font-size:15.5px;line-height:1.6;color:var(--ink2);margin:0}
+.band .nums{display:flex;gap:34px}
+.band .nums div b{display:block;font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--accent-lift);font-family:'Quicksand',sans-serif}
+.band .nums div span{display:block;font-size:11px;color:var(--ink3);margin-top:2px;letter-spacing:.04em;
+  text-transform:uppercase;font-weight:600}
+
+.cta-row{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;margin-top:52px}
+.bigbtn{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;
+  font-size:15px;font-weight:700;letter-spacing:-.005em;padding:15px 26px;border-radius:30px;transition:.16s}
+.bigbtn:hover{filter:brightness(1.12)}
+.bigbtn svg{width:15px;height:15px}
+
+.foot{border-top:1px solid var(--hair);padding:36px 0 70px;font-size:12.5px;line-height:1.6;color:var(--ink3)}
+
+/* ============ prototype stage ============ */
+.stage{display:grid;grid-template-columns:minmax(440px,1fr) minmax(400px,470px);gap:0;
+  align-items:start;min-height:calc(100vh - 58px)}
+@media(max-width:1080px){.stage{grid-template-columns:1fr}}
+.phonecol{padding:34px 24px 46px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.panelcol{border-left:1px solid var(--hair);background:var(--panel);color:var(--panel-ink);
+  min-height:calc(100vh - 58px);position:sticky;top:58px;max-height:calc(100vh - 58px);overflow-y:auto}
+@media(max-width:1080px){.panelcol{position:static;max-height:none;border-left:none;border-top:1px solid var(--hair)}}
+
+.phone{position:relative;width:390px;height:844px;flex:none;background:#000;border:11px solid #000;
+  border-radius:46px;box-shadow:0 0 0 1.5px #DED6BE,0 34px 70px -22px rgba(46,42,38,.4)}
+.phone-in{position:absolute;inset:0;border-radius:36px;overflow:hidden;background:var(--gw-cream);color-scheme:only light}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:104px;height:30px;background:#000;
+  border-radius:16px;z-index:60;pointer-events:none}
+.sbar{position:absolute;top:0;left:0;right:0;height:50px;z-index:55;pointer-events:none;display:flex;
+  align-items:center;justify-content:space-between;padding:14px 28px 0 34px;font:700 15px/1 'Mulish',sans-serif;color:#2E2A26;transition:color .3s}
+.sbar.light{color:#fff}
+.sbar .glyphs{display:flex;gap:5px;align-items:center}
+.homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:134px;height:5px;
+  border-radius:3px;background:#2E2A26;z-index:56;pointer-events:none;transition:background .3s}
+.homebar.light{background:rgba(255,255,255,.9)}
+.screenwrap{position:absolute;inset:0;overflow:hidden;background:var(--gw-cream)}
+
+/* ============ phone screens — #Bible's system, all prefixed scr-/gw- ============ */
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--gw-cream);color:var(--gw-ink);
+  font-family:'Quicksand','Mulish',-apple-system,sans-serif;
+  transform:translateX(100%);transition:transform .36s cubic-bezier(.32,.72,0,1);z-index:10;will-change:transform}
+.scr.is-active{transform:translateX(0);z-index:20}
+.scr.is-past{transform:translateX(-24%)}
+.scr.sheet{transform:translateY(100%)}
+.scr.sheet.is-active{transform:translateY(0);z-index:30}
+.scr.nofx{transition:none}
+.scr-top{flex:none;padding:56px 24px 0;position:relative;z-index:2}
+.scr-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 24px;scrollbar-width:none;position:relative;z-index:2}
+.scr-body::-webkit-scrollbar{display:none}
+.scr-foot{flex:none;padding:14px 24px 30px;position:relative;z-index:2}
+
+/* their signature backdrop: cream -> hazy mountain photo -> dusk */
+.gw-bg{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,var(--gw-cream) 0%,var(--gw-cream) 40%,rgba(251,246,224,.45) 52%,rgba(251,246,224,0) 62%,rgba(36,31,27,0) 74%,rgba(36,31,27,.62) 90%,var(--gw-dusk) 100%),
+             url('img/backdrop.jpg') center bottom / 100% 62% no-repeat,
+             linear-gradient(180deg,var(--gw-cream),var(--gw-cream2))}
+
+.gw-nav{display:flex;align-items:center;gap:16px;height:30px}
+.gw-back{width:28px;height:28px;flex:none;display:grid;place-items:center;color:var(--gw-ink2)}
+.gw-back svg{width:19px;height:19px}
+.gw-prog{flex:1;height:4px;border-radius:2px;background:rgba(46,42,38,.14);overflow:hidden}
+.gw-prog i{display:block;height:100%;background:#6E6A63;border-radius:2px;transition:width .4s cubic-bezier(.32,.72,0,1)}
+.gw-x{position:absolute;right:22px;top:52px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  color:var(--gw-muted);z-index:5}
+.gw-x svg{width:19px;height:19px}
+
+/* their two button styles: outlined pill on the photo, filled pill on the light sheet */
+.gw-btn{display:block;width:100%;height:58px;border-radius:29px;background:transparent;color:#fff;
+  border:1.2px solid var(--gw-line);font:700 13.5px/1 'Mulish',sans-serif;letter-spacing:.16em;text-transform:uppercase;
+  transition:.15s}
+.gw-btn:hover{background:rgba(255,255,255,.07)}
+.gw-btn--fill{background:#3B3835;border-color:#3B3835;color:#fff}
+.gw-btn--fill:hover{background:#4A4642}
+
+.gw-h{font-size:27px;line-height:1.3;font-weight:500;letter-spacing:-.005em;margin:26px 0 0;color:var(--gw-ink)}
+.gw-h--c{text-align:center}
+
+/* welcome */
+.scr--welcome .scr-body{display:flex;flex-direction:column;align-items:center;padding-top:34px}
+.gw-eyebrow{font:600 11.5px/1 'Mulish',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gw-muted);text-align:center}
+.gw-wordmark{font-size:33px;font-weight:500;color:var(--gw-ink);text-align:center;margin-top:10px;letter-spacing:-.01em}
+.gw-mock{position:relative;width:252px;margin:30px auto 0;border:9px solid #16161A;border-top-width:11px;border-bottom:0;
+  border-radius:40px 40px 0 0;background:transparent;padding:14px 12px 0;height:340px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 99%);
+          mask-image:linear-gradient(180deg,#000 72%,transparent 99%)}
+.gw-mock .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:78px;height:22px;background:#16161A;border-radius:12px}
+.gw-widget{margin-top:26px;background:linear-gradient(150deg,var(--gw-blue-a),var(--gw-blue-b));border-radius:18px;
+  padding:20px 16px;text-align:center}
+.gw-widget p{font-size:15px;line-height:1.3;font-weight:600;color:#fff;margin:0}
+.gw-widget span{display:block;margin-top:9px;font:600 9px/1 'Mulish',sans-serif;letter-spacing:.16em;color:var(--gw-gold)}
+.gw-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+.gw-tiles i{display:block;height:44px;border-radius:12px;background:rgba(255,255,255,.26)}
+
+/* selectable rows — their paywall component, reused for the question */
+.gw-rows{display:flex;flex-direction:column;gap:11px;margin-top:26px}
+.gw-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;
+  background:var(--gw-row);border-radius:var(--r-ctl);padding:16px 20px;transition:.16s}
+.gw-row .t{display:block;font-size:18px;font-weight:500;color:var(--gw-ink)}
+.gw-row .s{display:block;font:600 10.5px/1 'Mulish',sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--gw-muted);margin-top:7px}
+.gw-row.on{background:#fff;box-shadow:0 6px 18px -8px rgba(46,42,38,.3)}
+.gw-tick{width:30px;height:30px;flex:none;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;transition:.16s}
+.gw-tick svg{width:15px;height:15px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.gw-row.on .gw-tick{background:#3B3835}
+.gw-row.on .gw-tick svg{opacity:1}
+
+/* feature card screen */
+.scr--feat .scr-body{display:flex;flex-direction:column;padding-bottom:0}
+.gw-art{display:block;width:250px;height:250px;margin:18px auto 0;border-radius:50%;object-fit:cover;flex:none}
+.gw-sheet{background:linear-gradient(180deg,#EFEDEB,var(--gw-sheet));border-radius:34px 34px 0 0;margin:auto -24px 0;
+  padding:32px 26px 34px;flex:none;min-height:46%}
+.gw-sheet .k{font:700 10.5px/1 'Mulish',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gw-muted);display:flex;align-items:center;gap:8px}
+.gw-sheet .k img{width:17px;height:17px;border-radius:5px;display:block}
+.gw-sheet h3{font-size:23px;line-height:1.3;font-weight:600;color:var(--gw-ink);margin:14px 0 0;letter-spacing:-.01em}
+.gw-sheet p{font-size:15px;line-height:1.65;color:var(--gw-ink2);margin:14px 0 0;font-family:'Mulish',sans-serif}
+
+/* time wheel */
+.gw-wheelwrap{position:relative;margin:42px auto 0;width:100%;max-width:300px;height:220px;display:flex;align-items:stretch;justify-content:center;gap:0}
+.gw-wheelbar{position:absolute;left:0;right:0;top:88px;height:44px;border-radius:14px;background:rgba(255,255,255,.5);pointer-events:none}
+.gw-wheel{position:relative;flex:1;height:220px;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent);
+          mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent)}
+.gw-wheel::-webkit-scrollbar{display:none}
+.gw-wheel .gw-sp{height:88px}
+.gw-wheel .gw-it{height:44px;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;
+  font-size:26px;font-weight:500;color:var(--gw-ink)}
+.gw-ampm{flex:none;width:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;z-index:2}
+.gw-ampm button{font-size:21px;font-weight:500;color:var(--gw-muted);padding:2px 6px;transition:.15s}
+.gw-ampm button.on{color:var(--gw-ink)}
+
+/* white info card (notification scheduled, ATT) */
+.gw-infocard{background:linear-gradient(180deg,#FFFDF8,#F0EDE8);border-radius:30px;padding:30px 24px;text-align:center;
+  margin-top:34px;box-shadow:0 18px 38px -22px rgba(46,42,38,.4)}
+.gw-infocard .bell{width:74px;height:74px;margin:0 auto 18px;display:block}
+.gw-infocard h3{font-size:24px;font-weight:600;color:var(--gw-ink);letter-spacing:-.01em}
+.gw-infocard p{font-size:16px;line-height:1.5;color:var(--gw-ink2);margin-top:8px;font-family:'Mulish',sans-serif}
+.gw-attcard{background:#fff;border-radius:22px;padding:24px 22px;text-align:center;margin-top:56px;
+  box-shadow:0 18px 40px -20px rgba(46,42,38,.45)}
+.gw-attcard .ic{width:58px;height:58px;border-radius:14px;margin:0 auto 16px;overflow:hidden}
+.gw-attcard .ic img{width:100%;height:100%;object-fit:cover;display:block}
+.gw-attcard h3{font-size:17px;line-height:1.35;font-weight:600;color:var(--gw-ink)}
+.gw-attcard p{font-size:13px;line-height:1.55;color:var(--gw-ink2);margin-top:10px;font-family:'Mulish',sans-serif}
+.gw-attbtns{display:flex;flex-direction:column;gap:9px;margin-top:20px}
+.gw-attbtns button{height:46px;border-radius:12px;font:600 15px/1 'Mulish',sans-serif}
+.gw-attbtns .allow{background:var(--gw-blue-a);color:#fff}
+.gw-attbtns .ask{background:#F0EDE4;color:var(--gw-ink2)}
+
+/* paywall — their dimmed-photo treatment: the same backdrop, scrimmed so white type reads */
+.scr--pay .gw-bg{background:
+  linear-gradient(180deg,rgba(74,68,60,.60) 0%,rgba(58,52,46,.62) 40%,rgba(34,30,26,.72) 78%,rgba(22,19,17,.86) 100%),
+  url('img/backdrop.jpg') center 68% / cover no-repeat,
+  linear-gradient(180deg,#6A6459,#2A2521)}
+.scr--pay .scr-top{padding:44px 24px 0}
+.scr--pay .scr-body{padding:0 24px}
+.gw-payh{font-size:25px;line-height:1.2;font-weight:500;text-align:center;margin:14px 6px 0;color:#fff;
+  text-shadow:0 2px 14px rgba(0,0,0,.3)}
+.gw-paysub{font-size:13.5px;color:rgba(255,255,255,.82);text-align:center;margin-top:6px;font-family:'Mulish',sans-serif}
+.gw-trial{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.gw-trow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;
+  background:var(--gw-row);border-radius:var(--r-ctl);padding:13px 18px;transition:.16s}
+.gw-trow .t{display:block;font-size:20px;font-weight:500;color:var(--gw-ink)}
+.gw-trow .s{display:block;font:600 10.5px/1 'Mulish',sans-serif;letter-spacing:.19em;text-transform:uppercase;color:var(--gw-muted);margin-top:6px}
+.gw-trow.on{background:#fff}
+.gw-trow .gw-tick{background:rgba(255,255,255,.72)}
+.gw-trow.on .gw-tick{background:#3B3835}
+.gw-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--gw-row);
+  border-radius:var(--r-ctl);padding:12px 18px;margin-top:10px}
+.gw-toggle .lab{font-size:15px;color:var(--gw-ink);font-family:'Mulish',sans-serif;font-weight:600}
+.gw-toggle .sub{display:block;font-size:12px;color:var(--gw-muted);margin-top:4px;font-weight:500}
+.gw-sw{width:54px;height:31px;border-radius:16px;background:#6F6A63;flex:none;position:relative;transition:.2s}
+.gw-sw i{position:absolute;top:3px;left:26px;width:25px;height:25px;border-radius:50%;background:#fff;transition:.2s}
+.gw-sw.off{background:#B9B3A8}
+.gw-sw.off i{left:3px}
+.gw-viewall{display:block;width:100%;text-align:center;font-size:14.5px;color:#fff;margin-top:14px;font-family:'Mulish',sans-serif;
+  text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.gw-bundle{margin-top:14px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:11px 12px 12px}
+.gw-bundle .bk{font:700 9px/1 'Mulish',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.74);text-align:center}
+.gw-bundle .icons{display:flex;justify-content:center;gap:6px;margin-top:9px}
+.gw-bundle .icons img{width:33px;height:33px;border-radius:8px;display:block}
+.gw-proof{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.gw-laurel{width:26px;height:42px;opacity:.78;flex:none}
+.gw-proof .cell{text-align:center}
+.gw-proof b{display:block;font-size:19px;font-weight:600;color:#fff}
+.gw-proof span{display:block;font:600 9.5px/1 'Mulish',sans-serif;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-top:4px}
+.gw-stars{display:flex;gap:3px;justify-content:center;margin-top:5px}
+.gw-stars svg{width:13px;height:13px;fill:rgba(255,255,255,.82)}
+.scr--pay .scr-foot{background:var(--gw-dark);padding:13px 24px 22px}
+.gw-nopay{display:flex;align-items:center;justify-content:center;gap:9px;font-size:13.5px;color:#fff;margin-bottom:12px;font-family:'Mulish',sans-serif}
+.gw-nopay svg{width:15px;height:15px;stroke:#fff;stroke-width:2.4;fill:none}
+.gw-terms{text-align:center;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.62);margin-top:14px;font-family:'Mulish',sans-serif}
+
+/* plans */
+.gw-plan{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;width:100%;text-align:left;
+  background:#fff;border:2px solid transparent;border-radius:var(--r-media);padding:16px 18px;transition:.16s;
+  box-shadow:0 6px 18px -10px rgba(46,42,38,.26)}
+.gw-plan + .gw-plan{margin-top:12px}
+.gw-plan.on{border-color:var(--gw-blue-a)}
+.gw-plan .t{display:block;font-size:19px;font-weight:600;color:var(--gw-ink)}
+.gw-plan .pr{display:block;font-size:15px;color:var(--gw-ink2);margin-top:6px;font-family:'Mulish',sans-serif}
+.gw-plan .note{display:block;font-size:12.5px;color:var(--gw-muted);margin-top:8px;font-family:'Mulish',sans-serif;line-height:1.45}
+.gw-plan .badge{display:inline-block;font:700 9.5px/1 'Mulish',sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  color:#fff;background:var(--gw-blue-a);border-radius:7px;padding:4px 8px;margin-bottom:9px}
+.gw-radio{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid #C8C2B4;display:grid;place-items:center;margin-top:3px}
+.gw-plan.on .gw-radio{border-color:var(--gw-blue-a)}
+.gw-radio i{width:12px;height:12px;border-radius:50%;background:var(--gw-blue-a);opacity:0}
+.gw-plan.on .gw-radio i{opacity:1}
+
+/* offer sheet */
+.scr--offer .scr-body{padding-top:6px}
+.gw-offh{font-size:28px;line-height:1.26;font-weight:500;text-align:center;color:#fff;margin:18px 4px 0;text-shadow:0 2px 14px rgba(0,0,0,.3)}
+.gw-offsub{font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.84);text-align:center;margin-top:10px;font-family:'Mulish',sans-serif}
+
+/* ============ dark mode — faithful approximation; the recording is light-mode only ============ */
+.phone-in.dark{--gw-cream:#171310;--gw-cream2:#1C1815;--gw-sheet:#262220;--gw-card:#262220;--gw-row:rgba(52,47,42,.95);
+  --gw-ink:#F2EBDA;--gw-ink2:#CFC6B5;--gw-muted:#A79E8E;background:var(--gw-cream)}
+.phone-in.dark .screenwrap,.phone-in.dark .scr{background:var(--gw-cream)}
+.phone-in.dark .gw-bg{background:linear-gradient(180deg,var(--gw-cream) 0%,var(--gw-cream) 34%,rgba(23,19,16,0) 48%,rgba(10,8,7,.72) 86%,#0B0908 100%),
+  url('img/backdrop.jpg') center 72% / cover no-repeat,linear-gradient(180deg,var(--gw-cream),var(--gw-cream2));filter:saturate(.7) brightness(.62)}
+.phone-in.dark .gw-row,.phone-in.dark .gw-trow,.phone-in.dark .gw-toggle{background:rgba(255,255,255,.08)}
+.phone-in.dark .gw-row.on,.phone-in.dark .gw-trow.on{background:rgba(32,99,172,.26);box-shadow:inset 0 0 0 1.5px rgba(90,160,230,.6)}
+.phone-in.dark .gw-row.on .gw-tick,.phone-in.dark .gw-trow.on .gw-tick{background:var(--gw-blue-a)}
+.phone-in.dark .gw-tick{background:rgba(255,255,255,.16)}
+.phone-in.dark .gw-sheet{background:linear-gradient(180deg,#232020,#1C1917)}
+.phone-in.dark .gw-infocard{background:linear-gradient(180deg,#262220,#1E1B19)}
+.phone-in.dark .gw-attcard{background:#262220}
+.phone-in.dark .gw-attbtns .ask{background:#332E2A;color:var(--gw-ink2)}
+.phone-in.dark .gw-plan{background:#262220;box-shadow:none}
+.phone-in.dark .gw-radio{border-color:#4A443C}
+.phone-in.dark .gw-wheelbar{background:rgba(255,255,255,.09)}
+.phone-in.dark .gw-prog{background:rgba(255,255,255,.14)}
+.phone-in.dark .gw-prog i{background:#A9A194}
+.phone-in.dark .gw-back{color:var(--gw-ink2)}
+.phone-in.dark .gw-tiles i{background:rgba(255,255,255,.12)}
+.phone-in.dark .scr--pay .scr-foot{background:#0B0908}
+.phone-in.dark .gw-btn--fill{background:#4A443C;border-color:#4A443C}
+
+/* prototype toolbar, walkthrough, QR */
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px}
+.seg{display:inline-flex;align-items:center;background:#fff;border:1px solid #E7DFC8;border-radius:20px;padding:3px;gap:2px}
+.seg button{padding:6px 11px;border-radius:16px;font:600 12px/1 'Mulish',sans-serif;color:var(--ink2);transition:.14s}
+.seg button.on{background:var(--ink);color:#fff}
+.demo-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:20px;background:var(--accent);color:#fff;
+  font:700 12px/1 'Mulish',sans-serif}
+.demo-cap{width:390px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--hair);border-radius:16px;padding:14px 14px 12px;
+  display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;box-shadow:0 4px 18px rgba(46,42,38,.08)}
+.demo-cap .bar{position:absolute;left:0;top:0;right:0;height:3px;background:#EFE9D8}
+.demo-cap .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s linear}
+.demo-cap p{flex:1;font-size:13.5px;line-height:1.45;color:var(--ink);margin:0;font-weight:500}
+.demo-cap button{font:700 12px/1 'Mulish',sans-serif;color:var(--ink2);padding:7px 10px;border-radius:12px;border:1px solid #E7DFC8;flex:none}
+.finger{position:absolute;z-index:90;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(46,42,38,.26);
+  border:2px solid rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;opacity:0;left:50%;top:60%;
+  transition:left .32s cubic-bezier(.4,0,.2,1),top .32s cubic-bezier(.4,0,.2,1),opacity .2s,transform .15s}
+.finger.show{opacity:1}
+.finger.press{transform:scale(.78);background:rgba(46,42,38,.4)}
+.qr{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--hair);border-radius:16px;padding:10px 16px 10px 10px;text-align:left}
+.qr img{width:135px;height:135px;display:block;image-rendering:pixelated;border-radius:6px}
+.qr span{font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.qr b{display:block;color:var(--ink);font-size:13.5px}
+@media(max-width:1080px){.qr{display:none}}
+
+#view-proto .tools{order:0} #view-proto .demo-cap{order:1} #view-proto .phone{order:2} #view-proto .chips{order:3}
+#view-proto .chiphint{order:4} #view-proto .qr{order:5}
+.cta-row .qr{order:2}
+@media(max-width:500px){
+  #view-proto .phonecol{padding:0 0 28px;gap:14px}
+  #view-proto .phone{width:100vw;height:calc(100svh - 58px);min-height:640px;border:0;border-radius:0;box-shadow:none;order:1}
+  #view-proto .phone-in{border-radius:0}
+  #view-proto .island,#view-proto .sbar,#view-proto .homebar{display:none}
+  #view-proto .scr-top{padding-top:16px}
+  #view-proto .scr-foot{padding-bottom:18px}
+  #view-proto .scr--pay .scr-top{padding-top:14px}
+  #view-proto .gw-x{top:14px}
+  #view-proto .tools{order:3;padding:0 12px}
+  #view-proto .demo-cap{position:fixed;left:12px;right:12px;bottom:12px;width:auto;max-width:none;z-index:95}
+  #view-proto .chips{order:4;padding:0 12px}
+  #view-proto .chiphint{order:5}
+}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:470px;margin:0 auto}
+.chip{padding:7px 13px;border-radius:20px;border:1px solid #E7DFC8;background:#fff;
+  font:600 12px/1 'Mulish',sans-serif;color:var(--ink2);transition:.14s}
+.chip:hover{color:var(--ink);border-color:#D6CCB0}
+.chip.offer{border-style:dashed;border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff;border-style:solid}
+.chiphint{text-align:center;font-size:11px;color:var(--ink3);margin:0;max-width:430px}
+
+/* ============ the short panel ============ */
+.pn{padding:30px 30px 60px}
+.pn-n{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.pn-n.ctx{color:var(--panel-muted)}
+.pn-t{font-size:22px;line-height:1.22;font-weight:700;letter-spacing:-.012em;margin:8px 0 0;color:var(--panel-ink);font-family:'Quicksand',sans-serif}
+.pn-hyp{font-size:15px;line-height:1.62;color:#3A332C;margin:16px 0 0}
+.pn-hyp b{font-weight:700;color:var(--panel-ink)}
+.pn-out{margin-top:22px;border-top:1px solid var(--panel-line);padding-top:18px}
+.pn-out .lab{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--panel-muted)}
+.pn-out .v{font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--accent-ink);margin-top:7px;line-height:1;font-family:'Quicksand',sans-serif}
+.pn-kept{margin-top:22px;font-size:12.5px;line-height:1.55;color:var(--panel-muted)}
+.pn-kept b{color:#3A332C;font-weight:700}
+.pn-foot{font-size:11.5px;line-height:1.55;color:var(--panel-muted);border-top:1px solid var(--panel-line);
+  padding-top:14px;margin-top:26px}
+.pn-sep{height:1px;background:var(--panel-line);margin:26px 0}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-in">
+    <div class="nav-brand">
+      <span class="mk"><img src="img/icon.png" alt="#Bible"></span>
+      <b>Growth Audit</b><span>· #Bible</span>
+    </div>
+    <div class="nav-links">
+      <button class="on" data-view="over">Overview</button>
+      <button data-view="proto">Prototype</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= OVERVIEW ======================= -->
+<div class="view on" id="view-over">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Growth Audit · December 2026</div>
+    <h1>#Bible</h1>
+    <p class="lede">Five ideas to unlock more revenue from the traffic you already have.</p>
+    <div class="meta">Prepared by <b>Adapty</b> · based on your live iOS flow and your App Store listing</div>
+    <div class="herobtns"><button class="ghostbtn" data-demo><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span>Watch the 30-second walkthrough</button></div>
+    <div class="stats">
+      <div class="stat"><b>30,000+</b><span>apps run subscriptions<br>on Adapty</span></div>
+      <div class="stat"><b>5</b><span>ideas, each rebuilt<br>as a working screen</span></div>
+      <div class="stat"><b>0</b><span>design changes<br>to your art direction</span></div>
+    </div>
+
+    <div class="fb">
+      <div class="fb-k">Built in Adapty Flow Builder</div>
+      <div class="fb-i">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <p><b>Millions of dollars</b> in subscription revenue pass through Flow Builder every month.</p>
+      </div>
+      <div class="fb-i">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <p><b>Nearly 500 apps</b> actively build their paywalls and onboarding in it — plenty of them past $100K MRR.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="wrap">
+    <div class="sec-k">What this is</div>
+    <h2>We installed #Bible, walked the flow end to end, and rebuilt the parts we think are leaving money on the table.</h2>
+    <p class="body">Adapty powers subscriptions for <b>30,000+ apps</b>, so we get to see what actually moves conversion and ARPU across the market rather than inside one app. We pointed that at #Bible: installed it, went through every screen from the splash to the Apple purchase sheet, read your App Store listing, and looked for gaps between what you already have and what you show people at the moment they decide.</p>
+    <p class="body">Your funnel is already fast — <b>27 seconds from launch to the paywall</b>, four feature screens, one question, no filler. That is rarer than you would think, and most of what follows is about using the material you already own rather than adding steps.</p>
+    <p class="body">What follows is five ideas — not fifteen. Each one is a hypothesis you can A/B test, and each one is built into a clickable prototype so you can see it rather than imagine it. <b>The prototype uses your design, not ours.</b></p>
+
+    <div class="notes">
+      <div class="note">
+        <h4>We did not redesign your app</h4>
+        <p>Every screen in the prototype is yours — your cream-to-mountain backdrop, your circular feature artwork, your outlined pill buttons, your trial rows, your laurels. Only the order changed, plus a few things you already own but do not show at the right moment.</p>
+      </div>
+      <div class="note">
+        <h4>You may have tested some of this</h4>
+        <p>We are working from the outside, so we cannot see your experiment history. If one of these is something you have already run, tell us — we will go deeper on the rest rather than repeat it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="rule"></div>
+
+<div class="sec">
+  <div class="wrap">
+    <div class="sec-k">The five ideas</div>
+    <h2>Ranked by what we would test first.</h2>
+    <p class="body">Each one links straight to the screen in the prototype.</p>
+
+    <div class="ideas">
+      <button class="idea" data-jump="offer">
+        <span class="no">01</span>
+        <span>
+          <h3>Give the close button a second ask</h3>
+          <p>Four screens in a row carry an X — the two trial explainers, the Godward app grid and the paywall itself — and every one of them exits to nothing. You already sell a second entry point on the paywall, the $3.99 one-month trial. Showing it the moment someone taps close costs you no new SKU and no new price.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>ARPU +10–15%</b><span>second chance</span></span>
+      </button>
+
+      <button class="idea" data-jump="pick">
+        <span class="no">02</span>
+        <span>
+          <h3>Ask one question, then answer it on the paywall</h3>
+          <p>The flow asks for exactly one input — a notification time. Everyone sees the same four feature screens in the same order, and the paywall headline is "Choose your trial experience", which is about your billing, not about them. One tap on the features you already show would let the paywall name what they came for.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +15–20%</b><span>to purchase</span></span>
+      </button>
+
+      <button class="idea" data-jump="paywall">
+        <span class="no">03</span>
+        <span>
+          <h3>Move your three best reassurances onto the paywall</h3>
+          <p>"We offer 7 days free", "You'll get a reminder 2 days before your trial ends" and "You'll get full access to every Godward app" are the three strongest objection-killers in the funnel — and all three are spent before the price appears. By the time someone sees $59.99/yr, the reminder promise and the six-app bundle are gone from the screen.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +10–15%</b><span>to purchase</span></span>
+      </button>
+
+      <button class="idea" data-jump="plans">
+        <span class="no">04</span>
+        <span>
+          <h3>Stop hiding the plan behind "View All Plans"</h3>
+          <p>The paywall offers a choice of trial, not a choice of plan. The actual price — $59.99/yr, about $5/mo — appears only as small grey type under the button, and everything else sits behind a grey "View All Plans" link most people never tap. The plan is the decision; it should be the thing on screen.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>ARPU +10–15%</b><span>plan mix</span></span>
+      </button>
+
+      <button class="idea" data-jump="att">
+        <span class="no">05</span>
+        <span>
+          <h3>Ask to track once there's a screen behind it</h3>
+          <p>The App Tracking Transparency prompt fires about a second and a half in, over the welcome screen, before a single verse has been shown. Your own justification copy — "Help us spread God's Word on social media" — is asking for trust the app has not earned yet.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +10–15%</b><span>opt-in rate</span></span>
+      </button>
+    </div>
+
+    <div class="band">
+      <div class="txt">
+        <div class="lab">Potential outcome</div>
+        <p>Run together, these five move the same funnel at three points — what you learn before the price, what the paywall says when it appears, and what happens when someone says no.</p>
+      </div>
+      <div class="nums">
+        <div><b>+25%</b><span>CR to purchase</span></div>
+        <div><b>+20%</b><span>ARPU</span></div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <div class="qr"><img src="img/qr.svg?v=1" alt="QR code for the prototype"><span><b>Or open it on your phone</b>Scan to try the flow in your hand.</span></div>
+      <button class="bigbtn" data-view="proto">Open the prototype
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  <div class="wrap">
+    Impact ranges are Adapty's expected effect from teardowns and A/B tests across subscription apps — not measured lift for #Bible. Every price, rating, screen and line of copy here and in the prototype comes from a December 2026 screen recording of #Bible's own iOS flow and from its App Store listing; the 2M+ users / 4.9★ figures are #Bible's own in-app claim, and the live App Store listing currently shows 4.8★ from 14,000 ratings.
+  </div>
+</div>
+</div><!-- /view-over -->
+
+<!-- ======================= PROTOTYPE ======================= -->
+<div class="view" id="view-proto">
+<div class="stage">
+  <div class="phonecol">
+    <div class="tools" id="tools">
+      <div class="seg" id="segTheme"><button data-theme="light" class="on">Light</button><button data-theme="dark">Dark</button></div>
+      <button class="demo-btn" id="demoBtn"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>30-sec walkthrough</button>
+    </div>
+    <div class="phone">
+      <div class="phone-in" id="phoneIn">
+        <div class="island"></div>
+        <div class="sbar" id="sbar">
+          <span>9:41</span>
+          <span class="glyphs">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7.5" width="3" height="3.5" rx="1"/><rect x="4.5" y="5.5" width="3" height="5.5" rx="1"/><rect x="9" y="3" width="3" height="8" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M8 10.5 5.6 7.9a3.4 3.4 0 0 1 4.8 0L8 10.5Zm0-5.6a6.4 6.4 0 0 0-4.5 1.9L1.7 4.9a9 9 0 0 1 12.6 0l-1.8 1.9A6.4 6.4 0 0 0 8 4.9Z"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="20" height="10.8" rx="3" stroke="currentColor" stroke-opacity=".5"/><rect x="2.2" y="2.2" width="16.5" height="7.6" rx="1.8" fill="currentColor"/><path d="M22.3 4.1v3.8a2 2 0 0 0 0-3.8Z" fill="currentColor" fill-opacity=".5"/></svg>
+          </span>
+        </div>
+        <div class="homebar" id="homebar"></div>
+        <div class="finger" id="finger"></div>
+        <div class="screenwrap">
+
+<!-- WELCOME -->
+<section class="scr scr--welcome" data-id="welcome">
+  <div class="gw-bg"></div>
+  <div class="scr-top" style="padding-top:62px"></div>
+  <div class="scr-body">
+    <div class="gw-eyebrow">Godward</div>
+    <div class="gw-wordmark">#Bible</div>
+    <div class="gw-mock">
+      <div class="notch"></div>
+      <div class="gw-widget"><p>Be still, and know that I am God.</p><span>Psalm 46:10</span></div>
+      <div class="gw-tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <div class="scr-foot"><button class="gw-btn" data-go="pick">Aim Godward</button></div>
+</section>
+
+<!-- PICK (idea 2) -->
+<section class="scr" data-id="pick">
+  <div class="gw-bg"></div>
+  <div class="scr-top">
+    <div class="gw-nav">
+      <button class="gw-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="gw-prog"><i style="width:20%"></i></div>
+    </div>
+    <h2 class="gw-h">What would help you most right now?</h2>
+  </div>
+  <div class="scr-body"><div class="gw-rows" id="pickRows"></div><div style="height:12px"></div></div>
+  <div class="scr-foot"><button class="gw-btn" data-go="feat">Continue</button></div>
+</section>
+
+<!-- FEATURE CARD (consumes the pick) -->
+<section class="scr scr--feat" data-id="feat">
+  <div class="gw-bg"></div>
+  <div class="scr-top">
+    <div class="gw-nav">
+      <button class="gw-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="gw-prog"><i style="width:40%"></i></div>
+    </div>
+  </div>
+  <div class="scr-body" style="padding-bottom:0">
+    <img class="gw-art" id="featArt" src="img/art_verse.jpg" alt="">
+    <div class="gw-sheet">
+      <div class="k"><img id="featIcon" src="img/app_pray.jpg" alt=""><span id="featK">Today's Verse</span></div>
+      <h3 id="featH">Build your daily rhythm with God.</h3>
+      <p id="featP">Read a verse. Reflect with a Devotional. Close with a prayer.</p>
+      <div style="height:18px"></div>
+      <button class="gw-btn gw-btn--fill" data-go="notify">Continue</button>
+    </div>
+  </div>
+  <div class="scr-foot" style="padding:0"></div>
+</section>
+
+<!-- NOTIFY -->
+<section class="scr" data-id="notify">
+  <div class="gw-bg"></div>
+  <div class="scr-top">
+    <div class="gw-nav">
+      <button class="gw-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="gw-prog"><i style="width:60%"></i></div>
+    </div>
+    <h2 class="gw-h">What is your toughest time of day when you could use some extra encouragement?</h2>
+  </div>
+  <div class="scr-body">
+    <div class="gw-wheelwrap">
+      <div class="gw-wheelbar"></div>
+      <div class="gw-wheel" id="hourWheel"></div>
+      <div class="gw-wheel" id="minWheel"></div>
+      <div class="gw-ampm"><button data-ampm="AM" class="on">AM</button><button data-ampm="PM">PM</button></div>
+    </div>
+  </div>
+  <div class="scr-foot"><button class="gw-btn" data-go="scheduled">Schedule a Notification</button></div>
+</section>
+
+<!-- SCHEDULED -->
+<section class="scr" data-id="scheduled">
+  <div class="gw-bg"></div>
+  <div class="scr-top">
+    <div class="gw-nav">
+      <button class="gw-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="gw-prog"><i style="width:75%"></i></div>
+    </div>
+  </div>
+  <div class="scr-body">
+    <div class="gw-infocard">
+      <svg class="bell" viewBox="0 0 24 24" fill="#8C8880"><path d="M12 2a1.2 1.2 0 0 0-1.2 1.2v.6A6 6 0 0 0 6 9.6V14l-1.4 2.1A1 1 0 0 0 5.4 18h13.2a1 1 0 0 0 .8-1.9L18 14V9.6a6 6 0 0 0-4.8-5.8v-.6A1.2 1.2 0 0 0 12 2Zm0 20a2.6 2.6 0 0 0 2.6-2.4H9.4A2.6 2.6 0 0 0 12 22Z"/></svg>
+      <h3>Notification Scheduled!</h3>
+      <p id="schedText">You'll receive a new verse each day at 8:00 AM.</p>
+    </div>
+  </div>
+  <div class="scr-foot"><button class="gw-btn" data-go="att">Continue</button></div>
+</section>
+
+<!-- ATT (idea 5, repositioned) -->
+<section class="scr" data-id="att">
+  <div class="gw-bg"></div>
+  <div class="scr-top" style="padding-top:62px"></div>
+  <div class="scr-body">
+    <div class="gw-attcard">
+      <div class="ic"><img src="img/icon.png" alt=""></div>
+      <h3>Allow "#Bible" to track your activity across other companies' apps and websites?</h3>
+      <p>Help us spread God's Word on social media. All we request is your age and interactions with ads. No other personal information is collected.</p>
+      <div class="gw-attbtns"><button class="allow" data-go="paywall">Allow</button><button class="ask" data-go="paywall">Ask App Not to Track</button></div>
+    </div>
+  </div>
+  <div class="scr-foot"></div>
+</section>
+
+<!-- PAYWALL (ideas 2 payoff + 3) -->
+<section class="scr scr--pay" data-id="paywall">
+  <div class="gw-bg"></div>
+  <button class="gw-x" id="payClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="scr-top" style="padding-top:58px">
+    <h2 class="gw-payh" id="payH">Your daily rhythm starts today</h2>
+    <p class="gw-paysub">Choose your trial experience</p>
+  </div>
+  <div class="scr-body">
+    <div class="gw-trial">
+      <button class="gw-trow on" data-trial="free">
+        <span><span class="t">Free</span><span class="s">7 Day Trial</span></span>
+        <span class="gw-tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+      </button>
+      <button class="gw-trow" data-trial="paid">
+        <span><span class="t">$3.99</span><span class="s">1 Month Trial</span></span>
+        <span class="gw-tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+      </button>
+    </div>
+    <div class="gw-toggle">
+      <span><span class="lab">Remind me before my trial ends</span><span class="sub" id="remindSub">We'll send it Dec 15 — 2 days before</span></span>
+      <span class="gw-sw" id="remindSw"><i></i></span>
+    </div>
+    <button class="gw-viewall" data-go="plans">View All Plans</button>
+    <div class="gw-bundle">
+      <div class="bk">Everything in Godward+</div>
+      <div class="icons">
+        <img src="img/app_pray.jpg" alt="#Pray"><img src="img/app_bedtime.jpg" alt="Bedtime Bible"><img src="img/app_biblechat.jpg" alt="Bible Chat">
+        <img src="img/app_mindful.jpg" alt="#Mindful"><img src="img/app_quotes.jpg" alt="#Quotes"><img src="img/app_focus.jpg" alt="Godward Focus">
+      </div>
+    </div>
+    <div class="gw-proof">
+      <svg class="gw-laurel" viewBox="0 0 30 48"><g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M21 3c-7 7-9 20-6 42"/><path d="M20 9c-4 0-6 2-6 5 3 1 6-1 6-5Z"/><path d="M18 17c-4 0-6 2-6 5 3 1 6-1 6-5Z"/><path d="M17 25c-4 0-6 2-6 5 3 1 6-1 6-5Z"/><path d="M16 33c-4 0-6 2-6 5 3 1 6-1 6-5Z"/></g></svg>
+      <div class="cell"><b>2M+</b><span>Users</span></div>
+      <div class="cell"><b>4.9</b><span>Star Rating</span>
+        <span class="gw-stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg></span>
+      </div>
+      <svg class="gw-laurel" viewBox="0 0 30 48" style="transform:scaleX(-1)"><g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M21 3c-7 7-9 20-6 42"/><path d="M20 9c-4 0-6 2-6 5 3 1 6-1 6-5Z"/><path d="M18 17c-4 0-6 2-6 5 3 1 6-1 6-5Z"/><path d="M17 25c-4 0-6 2-6 5 3 1 6-1 6-5Z"/><path d="M16 33c-4 0-6 2-6 5 3 1 6-1 6-5Z"/></g></svg>
+    </div>
+    <div style="height:2px"></div>
+  </div>
+  <div class="scr-foot">
+    <div class="gw-nopay"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>No Payment Now</div>
+    <button class="gw-btn" id="payCta" data-go="offer">Redeem 7 Days for $0.00</button>
+    <p class="gw-terms" id="payTerms">7 days free, then $59.99/yr ($5/mo)<br>Cancel anytime.</p>
+  </div>
+</section>
+
+<!-- PLANS (idea 4) -->
+<section class="scr scr--pay" data-id="plans">
+  <div class="gw-bg"></div>
+  <button class="gw-x" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="scr-top" style="padding-top:58px">
+    <h2 class="gw-payh">Godward+</h2>
+    <p class="gw-paysub">One subscription, every Godward app</p>
+  </div>
+  <div class="scr-body">
+    <div style="margin-top:22px">
+      <button class="gw-plan on" data-plan="year">
+        <span>
+          <span class="badge">7 days free</span>
+          <span class="t">Yearly</span>
+          <span class="pr">$59.99 / year · about $5 a month</span>
+          <span class="note">Free for 7 days, then $59.99 billed yearly. Family Sharing included. Cancel anytime.</span>
+        </span>
+        <span class="gw-radio"><i></i></span>
+      </button>
+      <button class="gw-plan" data-plan="month">
+        <span>
+          <span class="t">First month</span>
+          <span class="pr">$3.99 · 1 month trial</span>
+          <span class="note">Starts today, no free period. The same access to all seven apps.</span>
+        </span>
+        <span class="gw-radio"><i></i></span>
+      </button>
+    </div>
+    <div style="height:14px"></div>
+  </div>
+  <div class="scr-foot">
+    <div class="gw-nopay"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span id="plansNote">No Payment Now</span></div>
+    <button class="gw-btn" id="plansCta" data-go="offer">Redeem 7 Days for $0.00</button>
+    <p class="gw-terms">Billed through your Apple Account. Cancel anytime in Settings.</p>
+  </div>
+</section>
+
+<!-- OFFER (idea 1) -->
+<section class="scr scr--pay scr--offer sheet" data-id="offer">
+  <div class="gw-bg"></div>
+  <button class="gw-x" id="offClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="scr-top" style="padding-top:58px">
+    <h2 class="gw-offh">Before you go —</h2>
+    <p class="gw-offsub" id="offSub">Not ready for a year? Take the first month for $3.99 and keep every Godward app.</p>
+  </div>
+  <div class="scr-body">
+    <div style="margin-top:20px">
+      <button class="gw-plan on" data-offer="month">
+        <span>
+          <span class="badge">Start today</span>
+          <span class="t">$3.99 first month</span>
+          <span class="pr">1 month trial · all seven apps</span>
+          <span class="note">Billed once, today. Cancel anytime in Settings.</span>
+        </span>
+        <span class="gw-radio"><i></i></span>
+      </button>
+      <button class="gw-plan" data-offer="year">
+        <span>
+          <span class="t">7 days free instead</span>
+          <span class="pr">then $59.99 / year (about $5 a month)</span>
+        </span>
+        <span class="gw-radio"><i></i></span>
+      </button>
+    </div>
+    <div class="gw-bundle" style="margin-top:18px">
+      <div class="bk">Everything in Godward+</div>
+      <div class="icons">
+        <img src="img/app_pray.jpg" alt="#Pray"><img src="img/app_bedtime.jpg" alt="Bedtime Bible"><img src="img/app_biblechat.jpg" alt="Bible Chat">
+        <img src="img/app_mindful.jpg" alt="#Mindful"><img src="img/app_quotes.jpg" alt="#Quotes"><img src="img/app_focus.jpg" alt="Godward Focus">
+      </div>
+    </div>
+    <div style="height:14px"></div>
+  </div>
+  <div class="scr-foot">
+    <button class="gw-btn" id="offerCta">Start for $3.99</button>
+    <p class="gw-terms" id="offerTerms">One month, billed once. Cancel anytime.</p>
+  </div>
+</section>
+
+        </div>
+      </div>
+    </div>
+    <div class="demo-cap hidden" id="demoCap"><div class="bar"><i id="demoProg"></i></div><p id="demoTxt"></p><button id="demoStop">Stop</button></div>
+    <div class="chips" id="chips"></div>
+    <p class="chiphint">Jump to any screen — answers already filled in.</p>
+    <div class="qr"><img src="img/qr.svg?v=1" alt="QR code for this prototype"><span><b>Open it on your phone</b>Scan to try the flow in your hand.</span></div>
+  </div>
+  <div class="panelcol"><div class="pn" id="panel"></div></div>
+</div>
+</div><!-- /view-proto -->
+
+<script>
+/* ============ the four features #Bible already shows, used as the one question ============ */
+var PICK_ORDER = ['verse','share','bedtime','focus'];
+var PICKS = {
+  verse:  {label:'Today’s Verse',  sub:'A daily rhythm',      art:'img/art_verse.jpg',   icon:'img/app_pray.jpg',
+           k:'Today’s Verse', h:'Build your daily rhythm with God.',
+           p:'Read a verse. Reflect with a Devotional. Close with a prayer.',
+           payh:'Your daily rhythm starts today'},
+  share:  {label:'Spread the Word',     sub:'Share Scripture',     art:'img/art_share.jpg',   icon:'img/app_quotes.jpg',
+           k:'Spread the Word', h:'Scripture worth sharing.',
+           p:'Beautiful verse posts, ready to send. Share with a friend or on your feed, and bring a little grace to someone’s day.',
+           payh:'Start sharing Scripture today'},
+  bedtime:{label:'Bedtime Bible',       sub:'Wind down at night',  art:'img/art_bedtime.jpg', icon:'img/app_bedtime.jpg',
+           k:'Bedtime Bible', h:'End your day in God’s Word.',
+           p:'Wind down with calming Scripture, peaceful reflections, and sleep sounds in Bedtime Bible.',
+           payh:'Your first night with Bedtime Bible'},
+  focus:  {label:'Godward Focus',       sub:'Block distractions',  art:'img/art_focus.jpg',   icon:'img/app_focus.jpg',
+           k:'Godward Focus', h:'Scroll Less. Live More.',
+           p:'Choose which apps to block and when with Godward Focus. Make more room for Scripture and rest.',
+           payh:'Your first focused week starts today'}
+};
+var CHECK = '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+/* ============ state ============ */
+function defaults(){ return { theme:'light', pick:'verse', hour:8, min:0, ampm:'AM', remind:true, trial:'free', plan:'year', offer:'month' }; }
+var S = defaults();
+function P(){ return PICKS[S.pick] || PICKS.verse; }
+function timeStr(){ return S.hour + ':' + (S.min<10?'0':'') + S.min + ' ' + S.ampm; }
+function addDays(n){ var d = new Date(); d.setDate(d.getDate()+n); return MONTHS[d.getMonth()] + ' ' + d.getDate(); }
+
+function renderPicks(){
+  var el = document.getElementById('pickRows'); if(!el) return;
+  el.innerHTML = PICK_ORDER.map(function(k){
+    var p = PICKS[k], on = S.pick===k;
+    return '<button class="gw-row'+(on?' on':'')+'" data-pick="'+k+'"><span><span class="t">'+p.label+'</span><span class="s">'+p.sub+'</span></span><span class="gw-tick">'+CHECK+'</span></button>';
+  }).join('');
+  el.querySelectorAll('[data-pick]').forEach(function(b){
+    b.addEventListener('click', function(){ S.pick = b.getAttribute('data-pick'); syncScreen(); });
+  });
+}
+
+function buildWheel(id, vals, pad){
+  var w = document.getElementById(id); if(!w) return;
+  if(!w.childElementCount){
+    var html = '<div class="gw-sp"></div>';
+    vals.forEach(function(v){ html += '<div class="gw-it" data-v="'+v+'">'+(pad&&v<10?'0':'')+v+'</div>'; });
+    html += '<div class="gw-sp"></div>';
+    w.innerHTML = html;
+    w.addEventListener('scroll', function(){
+      clearTimeout(w._t);
+      w._t = setTimeout(function(){
+        var idx = Math.round(w.scrollTop/44), items = w.querySelectorAll('.gw-it');
+        if(items[idx]){
+          var v = parseInt(items[idx].getAttribute('data-v'),10);
+          if(id==='hourWheel') S.hour = v; else S.min = v;
+          syncEchoes();
+        }
+      }, 90);
+    });
+  }
+  var want = (id==='hourWheel' ? vals.indexOf(S.hour) : vals.indexOf(S.min));
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ w.scrollTop = Math.max(want,0)*44; }); });
+}
+
+function syncEchoes(){
+  var p = P();
+  var st = document.getElementById('schedText');
+  if(st) st.textContent = 'You’ll receive a new verse each day at ' + timeStr() + '.';
+  var ph = document.getElementById('payH'); if(ph) ph.textContent = p.payh;
+  var rs = document.getElementById('remindSub');
+  if(rs) rs.textContent = S.remind ? (addDays(5) + ' at ' + timeStr() + ', 2 days before') : 'Off — no reminder before billing';
+  var sw = document.getElementById('remindSw'); if(sw) sw.classList.toggle('off', !S.remind);
+  var cta = document.getElementById('payCta'), terms = document.getElementById('payTerms');
+  if(cta) cta.textContent = S.trial==='free' ? 'Redeem 7 Days for $0.00' : 'Start 1 Month for $3.99';
+  if(terms) terms.innerHTML = S.trial==='free'
+    ? '7 days free, then $59.99/yr ($5/mo)<br>Cancel anytime.'
+    : '$3.99 for your first month<br>Cancel anytime.';
+  document.querySelectorAll('[data-trial]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-trial')===S.trial); });
+  document.querySelectorAll('[data-plan]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-plan')===S.plan); });
+  var pc = document.getElementById('plansCta'), pn = document.getElementById('plansNote');
+  if(pc) pc.textContent = S.plan==='year' ? 'Redeem 7 Days for $0.00' : 'Start 1 Month for $3.99';
+  if(pn) pn.textContent = S.plan==='year' ? 'No Payment Now' : 'Billed $3.99 today';
+  document.querySelectorAll('[data-offer]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-offer')===S.offer); });
+  var oc = document.getElementById('offerCta'), ot = document.getElementById('offerTerms'), os = document.getElementById('offSub');
+  if(oc) oc.textContent = S.offer==='month' ? 'Start for $3.99' : 'Redeem 7 Days for $0.00';
+  if(ot) ot.textContent = S.offer==='month' ? 'One month, billed once. Cancel anytime.' : '7 days free, then $59.99/yr. Cancel anytime.';
+  if(os) os.textContent = 'Not ready for a year? Take the first month for $3.99 and keep ' + p.label + ' — and every Godward app.';
+}
+
+function syncScreen(){
+  renderPicks();
+  buildWheel('hourWheel', [1,2,3,4,5,6,7,8,9,10,11,12], false);
+  buildWheel('minWheel', [0,15,30,45], true);
+  var p = P();
+  var art = document.getElementById('featArt'); if(art) art.src = p.art;
+  var ic = document.getElementById('featIcon'); if(ic) ic.src = p.icon;
+  var fk = document.getElementById('featK'); if(fk) fk.textContent = p.k;
+  var fh = document.getElementById('featH'); if(fh) fh.textContent = p.h;
+  var fp = document.getElementById('featP'); if(fp) fp.textContent = p.p;
+  document.querySelectorAll('[data-ampm]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-ampm')===S.ampm); });
+  syncEchoes();
+}
+
+document.querySelectorAll('[data-ampm]').forEach(function(b){
+  b.addEventListener('click', function(){ S.ampm = b.getAttribute('data-ampm'); syncScreen(); });
+});
+document.querySelectorAll('[data-trial]').forEach(function(b){
+  b.addEventListener('click', function(){ S.trial = b.getAttribute('data-trial'); syncEchoes(); });
+});
+document.querySelectorAll('[data-plan]').forEach(function(b){
+  b.addEventListener('click', function(){ S.plan = b.getAttribute('data-plan'); syncEchoes(); });
+});
+document.querySelectorAll('[data-offer]').forEach(function(b){
+  b.addEventListener('click', function(){ S.offer = b.getAttribute('data-offer'); syncEchoes(); });
+});
+var swEl = document.getElementById('remindSw');
+if(swEl) swEl.addEventListener('click', function(){ S.remind = !S.remind; syncEchoes(); });
+
+/* ============ router ============ */
+var ORDER = ['welcome','pick','feat','notify','scheduled','att','paywall','plans','offer'];
+var cur = 'welcome', hist = [];
+function paint(){
+  document.querySelectorAll('.scr').forEach(function(s){
+    var id = s.getAttribute('data-id');
+    s.classList.toggle('is-active', id===cur);
+    s.classList.toggle('is-past', hist.indexOf(id) > -1 && id!==cur);
+  });
+  renderPanel(cur);
+  renderChips();
+  var dark = document.getElementById('phoneIn').classList.contains('dark');
+  var onPhoto = (cur==='paywall' || cur==='plans' || cur==='offer');
+  document.getElementById('sbar').classList.toggle('light', dark);
+  document.getElementById('homebar').classList.toggle('light', dark || onPhoto);
+}
+function go(id, push){ if(push!==false) hist.push(cur); cur = id; paint(); syncScreen(); }
+function back(){ if(!hist.length) return; cur = hist.pop(); paint(); syncScreen(); }
+function jump(id){
+  var i = ORDER.indexOf(id);
+  hist = ORDER.slice(0, Math.max(i,0));
+  document.querySelectorAll('.scr').forEach(function(s){ s.classList.add('nofx'); });
+  cur = id; paint(); syncScreen();
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    document.querySelectorAll('.scr').forEach(function(s){ s.classList.remove('nofx'); });
+  });});
+}
+document.addEventListener('click', function(e){
+  var g = e.target.closest('[data-go]'); if(g){ go(g.getAttribute('data-go')); return; }
+  var b = e.target.closest('[data-back]'); if(b){ back(); }
+});
+var pc2 = document.getElementById('payClose'); if(pc2) pc2.addEventListener('click', function(){ go('offer'); });
+var oc2 = document.getElementById('offClose'); if(oc2) oc2.addEventListener('click', function(){ hist=[]; go('welcome', false); });
+var ocEl = document.getElementById('offerCta'); if(ocEl) ocEl.addEventListener('click', function(){ hist=[]; go('welcome', false); });
+
+/* ============ views ============ */
+function showView(v){
+  document.querySelectorAll('.view').forEach(function(x){ x.classList.remove('on'); });
+  document.getElementById('view-'+v).classList.add('on');
+  document.querySelectorAll('.nav-links button').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-view')===v); });
+}
+document.querySelectorAll('[data-view]').forEach(function(b){
+  b.addEventListener('click', function(){ showView(b.getAttribute('data-view')); });
+});
+document.querySelectorAll('.idea').forEach(function(b){
+  b.addEventListener('click', function(){ showView('proto'); jump(b.getAttribute('data-jump')); });
+});
+
+/* ============ chips ============ */
+var CHIP_LABEL = {welcome:'Welcome',pick:'Question',feat:'Feature',notify:'Notify',scheduled:'Scheduled',att:'ATT',paywall:'Paywall',plans:'Plans',offer:'Offer'};
+function renderChips(){
+  var el = document.getElementById('chips'); if(!el) return;
+  if(el.childElementCount){
+    el.querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-chip')===cur); });
+    return;
+  }
+  el.innerHTML = ORDER.map(function(id){
+    return '<button class="chip'+(id==='offer'?' offer':'')+'" data-chip="'+id+'">'+CHIP_LABEL[id]+'</button>';
+  }).join('');
+  el.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click', function(){ jump(c.getAttribute('data-chip')); });
+  });
+}
+
+/* ============ the short panel ============ */
+var PANEL = {
+  welcome:{ctx:true, t:'A verse before anything else', kept:'Untouched — the cream-to-mountain backdrop, the GODWARD wordmark, the widget mockup, the outlined pill.'},
+  pick:{n:2, t:'Ask one question, then answer it on the paywall',
+    hyp:'Try one tap on the four features you already show, <b>because today the only thing the flow learns about anyone is what time they want a notification</b>. Change the answer and watch the next screen and the paywall headline follow it.',
+    out:'CR +15–20%', kept:'The selectable row is your own paywall component — white when chosen, dark circle, small-caps label.'},
+  feat:{ctx:true, t:'The feature they chose, first', kept:'Untouched — your circular artwork, the rising sheet, the eyebrow, the filled pill. Only the order of the four changed.'},
+  notify:{ctx:true, t:'What is your toughest time of day?', kept:'Untouched — the three-column wheel, the translucent highlight bar, the outlined pill.'},
+  scheduled:{ctx:true, t:'Notification Scheduled!', kept:'Untouched — the card, the bell, the confirmation line. It now reads back the exact time from the wheel.'},
+  att:{n:5, t:'Ask to track once there’s a screen behind it',
+    hyp:'Try moving the tracking prompt to here, <b>because today it fires about a second and a half in, over the welcome screen, before anyone has seen a verse</b>.',
+    out:'CR +10–15%', kept:'Your exact system prompt and justification copy, untouched.'},
+  paywall:{n:3, t:'Move your three best reassurances onto the paywall',
+    hyp:'Try putting the reminder date and the Godward app grid on the paywall itself, <b>because all three of your trial explainer screens are spent before the price ever appears</b>.',
+    out:'CR +10–15%', kept:'Choose your trial experience, both trial rows, the reminder toggle, View All Plans, the laurels, No Payment Now and the outlined pill.',
+    n2:2, hyp2:'And the headline now names what they picked, <b>instead of describing your billing</b>.', out2:'CR +15–20%'},
+  plans:{n:4, t:'Stop hiding the plan behind a grey link',
+    hyp:'Try making the plan a screen rather than a link, <b>because today $59.99/yr appears only as small grey type under the button</b>.',
+    out:'ARPU +10–15%', kept:'Your prices and periods exactly as published — $59.99/yr with 7 days free, and the $3.99 one-month trial.'},
+  offer:{n:1, t:'Give the close button a second ask',
+    hyp:'Try showing the $3.99 first month when someone taps the X, <b>because right now four screens in a row have a close button and every one of them exits to nothing</b>.',
+    out:'ARPU +10–15%', kept:'Same backdrop, same rows, same pill — the offer is one you already sell, moved to the moment someone is leaving.'}
+};
+function renderPanel(id){
+  var p = PANEL[id], el = document.getElementById('panel'); if(!p || !el) return;
+  var foot = '<div class="pn-foot">Impact ranges are Adapty’s expected effect from teardowns and A/B tests across subscription apps — not measured lift for #Bible.</div>';
+  if(p.ctx){
+    el.innerHTML = '<div class="pn-n ctx">Context · no change proposed</div><div class="pn-t">'+p.t+'</div>'+
+      '<div class="pn-kept">'+p.kept+'</div>'+foot;
+    return;
+  }
+  var html = '<div class="pn-n">Idea '+p.n+' of 5</div><div class="pn-t">'+p.t+'</div>'+
+    '<div class="pn-hyp">'+p.hyp+'</div>'+
+    '<div class="pn-out"><div class="lab">Potential outcome · based on Adapty data</div><div class="v">'+p.out+'</div></div>';
+  if(p.n2){
+    html += '<div class="pn-sep"></div><div class="pn-n">Idea '+p.n2+' of 5</div>'+
+      '<div class="pn-hyp">'+p.hyp2+'</div>'+
+      '<div class="pn-out"><div class="lab">Potential outcome · based on Adapty data</div><div class="v">'+p.out2+'</div></div>';
+  }
+  html += '<div class="pn-kept">Your design, unchanged. '+p.kept+'</div>'+foot;
+  el.innerHTML = html;
+}
+
+/* ============ theme ============ */
+document.getElementById('segTheme').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  S.theme = b.getAttribute('data-theme');
+  document.querySelectorAll('#segTheme button').forEach(function(x){ x.classList.toggle('on', x===b); });
+  document.getElementById('phoneIn').classList.toggle('dark', S.theme==='dark');
+  paint();
+});
+
+/* ============ the 30-second walkthrough ============ */
+var demo = {on:false, token:0};
+function pause(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+async function tap(x,y,cb){
+  var tk = demo.token, f = document.getElementById('finger');
+  f.style.left = x+'px'; f.style.top = y+'px'; f.classList.add('show');
+  await pause(360); if(demo.token!==tk) return;
+  f.classList.add('press');
+  await pause(120); if(demo.token!==tk) return;
+  if(cb) cb();
+  await pause(150); f.classList.remove('press');
+}
+function capText(t){ document.getElementById('demoTxt').textContent = t; }
+async function demoBar(ms){
+  var tk = demo.token, bar = document.getElementById('demoProg'), t0 = Date.now();
+  bar.style.width='0%';
+  while(Date.now()-t0 < ms){ if(demo.token!==tk) return; bar.style.width = (100*(Date.now()-t0)/ms)+'%'; await pause(40); }
+  bar.style.width='100%';
+}
+async function runDemo(){
+  if(demo.on) return;
+  demo.on = true; var tk = ++demo.token;
+  S = defaults(); jump('welcome'); syncScreen();
+  document.getElementById('demoCap').classList.remove('hidden');
+  var steps = [
+    ['welcome','Your welcome screen, untouched.',1700],
+    ['pick','One question — built from the four features you already show.',900],
+    ['feat','The feature they picked now comes first.',1700],
+    ['notify','Your time wheel, working.',1500],
+    ['scheduled','It reads the time straight back.',1500],
+    ['att','Proposed: tracking asked here, not at second one.',1800],
+    ['paywall','The headline names what they picked. Reminder date and the app grid moved here.',2600],
+    ['plans','Proposed: the plan is a screen, not a grey link.',2000],
+    ['offer','And the X now opens the $3.99 first month.',2400]
+  ];
+  for(var i=0;i<steps.length;i++){
+    if(demo.token!==tk) return;
+    jump(steps[i][0]); syncScreen(); capText(steps[i][1]);
+    if(steps[i][0]==='pick'){
+      await tap(195,470,function(){ S.pick='bedtime'; syncScreen(); });
+      if(demo.token!==tk) return;
+      await pause(500);
+    }
+    if(steps[i][0]==='paywall'){ await pause(400); }
+    await demoBar(steps[i][2]);
+    if(demo.token!==tk) return;
+  }
+  capText('Nine screens, your design throughout.');
+  await pause(1300);
+  stopDemo();
+}
+function stopDemo(){
+  demo.on = false; demo.token++;
+  document.getElementById('demoCap').classList.add('hidden');
+  document.getElementById('finger').classList.remove('show');
+}
+document.getElementById('demoBtn').addEventListener('click', function(){ showView('proto'); runDemo(); });
+document.querySelectorAll('[data-demo]').forEach(function(b){
+  b.addEventListener('click', function(){ showView('proto'); runDemo(); });
+});
+document.getElementById('demoStop').addEventListener('click', stopDemo);
+document.addEventListener('pointerdown', function(e){ if(e.isTrusted && demo.on && !e.target.closest('#demoCap')) stopDemo(); });
+
+/* ============ open straight on the prototype from the QR ============ */
+if(location.search.indexOf('open=proto') > -1) showView('proto');
+
+/* ============ boot ============ */
+syncScreen();
+paint();
+</script>
+</body>
+</html>
